@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Criador de Provas e Exercícios – Matemática</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#29384d;--text:#edf3fb;--muted:#9aabc0;--accent:#38bdf8;--accent2:#0ea5e9;--good:#34d399;--danger:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--panel2);color:var(--text)}button:hover{border-color:var(--accent)}button.primary{background:var(--accent2);border-color:var(--accent2);color:#04121d;font-weight:700}button.danger{color:#fecdd3;border-color:#713544}button.small{padding:6px 9px;font-size:13px}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:#0e1929;position:sticky;top:0;z-index:5}
+.head{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:grid;place-items:center;font-size:22px}.brand h1{font-size:17px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1200px;margin:24px auto;padding:0 18px}.welcome{background:linear-gradient(120deg,#142b43,#17263b);border:1px solid #294761;border-radius:16px;padding:22px;margin-bottom:18px}.welcome h2{margin:0 0 5px;font-size:22px}.welcome p{margin:0;color:#b8c9dc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.tab{white-space:nowrap}.tab.active{background:#123b55;border-color:var(--accent);color:#bae6fd}
+.panel{display:none}.panel.active{display:block}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}.section-title h2{margin:0;font-size:19px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:12px}.field label{display:block;font-size:13px;color:#c5d2e1;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#0b1524;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #0ea5e955;border-color:var(--accent)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.muted{color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.list{display:grid;gap:9px}.item{background:#0e1929;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item p{margin:4px 0;color:#c5d2e1}.tag{font-size:11px;border:1px solid #36516b;border-radius:20px;padding:2px 8px;color:#bae6fd;display:inline-block;margin-right:5px}
+.question{border:1px solid var(--line);background:#0e1929;border-radius:10px;padding:13px;margin:10px 0}.question h4{margin:0 0 7px}.question p{white-space:pre-wrap;margin:5px 0}.question .qmeta{font-size:12px;color:var(--muted)}
+.empty{border:1px dashed #40516a;border-radius:10px;padding:22px;text-align:center;color:var(--muted)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.notice{padding:11px 13px;border-radius:9px;background:#132a3c;border:1px solid #28506b;color:#c5eaff;font-size:13px;margin:12px 0}
+.checkline{display:flex;gap:8px;align-items:center;color:#cbd5e1;font-size:13px;margin:8px 0}.checkline input{width:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){.head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}.welcome h2{font-size:19px}.stat{padding:11px}.stat strong{font-size:20px}}
+@media print{body{background:#fff;color:#111;font-family:Arial,sans-serif}.no-print,header,main>.welcome,main>.stats,main>.tabs,footer{display:none!important}main{margin:0;padding:0;max-width:none}.panel{display:none!important}#documentPreview{display:block!important;color:#111}.print-doc{display:block!important}.print-doc h1,.print-doc h2{text-align:center}.print-doc .studentline{border-bottom:1px solid #333;padding:10px 0;margin-bottom:15px}.print-doc .printq{margin:15px 0;break-inside:avoid}.print-doc p{white-space:pre-wrap}.print-doc .answer{color:#111}}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="head">
+ <div class="brand"><div class="logo">∑</div><div><h1>Criador de Provas e Exercícios</h1><p>Matemática · Ferramenta pessoal do professor</p></div></div>
+ <div class="head-actions"><button class="small" onclick="exportBackup()">⬇ Backup</button><button class="small" onclick="document.getElementById('backupFile').click()">⬆ Restaurar</button><input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)"></div>
+</div></header>
+<main>
+<div class="welcome no-print"><h2>Seu espaço de criação de atividades</h2><p>Organize questões, monte avaliações, prepare listas e imprima seus materiais.</p></div>
+<div class="stats no-print">
+ <div class="stat"><strong id="statQuestions">0</strong><span>Questões no banco</span></div>
+ <div class="stat"><strong id="statDocs">0</strong><span>Documentos salvos</span></div>
+ <div class="stat"><strong>PDF / Word</strong><span>Exportação para impressão</span></div>
+</div>
+<nav class="tabs no-print">
+ <button class="tab active" data-tab="home">Início</button><button class="tab" data-tab="bank">Banco de questões</button><button class="tab" data-tab="builder">Montar documento</button><button class="tab" data-tab="ai">Assistente de IA</button><button class="tab" data-tab="archive">Meus documentos</button>
+</nav>
+
+<section id="home" class="panel active no-print">
+ <div class="section-title"><h2>Painel principal</h2></div>
+ <div class="grid2">
+  <div class="card"><h3>📝 Criar prova ou lista</h3><p class="muted">Escolha questões do banco, defina pontuação e organize a folha.</p><button class="primary" onclick="go('builder')">Começar</button></div>
+  <div class="card"><h3>📚 Cadastrar questões</h3><p class="muted">Registre questões objetivas ou dissertativas para reutilizar.</p><button onclick="go('bank')">Abrir banco</button></div>
+  <div class="card"><h3>✨ Usar assistente de IA</h3><p class="muted">Prepare um pedido detalhado para gerar questões com o ChatGPT e depois importe o conteúdo.</p><button onclick="go('ai')">Abrir assistente</button></div>
+  <div class="card"><h3>🗂️ Documentos salvos</h3><p class="muted">Consulte, edite, imprima ou exclua materiais guardados neste dispositivo.</p><button onclick="go('archive')">Ver arquivo</button></div>
+ </div>
+ <div class="notice">Seus dados ficam salvos neste navegador. Faça backups JSON regularmente para transferir ou proteger seu banco de questões e documentos.</div>
+</section>
+
+<section id="bank" class="panel no-print">
+ <div class="section-title"><h2>Banco de questões</h2><button class="primary" onclick="clearQuestionForm()">＋ Nova questão</button></div>
+ <div class="card" id="questionForm">
+  <h3 id="qFormTitle">Cadastrar questão</h3>
+  <input type="hidden" id="qId">
+  <div class="grid2">
+   <div class="field"><label>Conteúdo</label><select id="qTopic"><option>Matemática Básica</option><option>Razão e Proporção</option><option>Regra de Três</option><option>Porcentagem</option><option>Função do 1º grau</option><option>Função do 2º grau</option><option>PA e PG</option><option>Geometria Plana</option><option>Geometria Espacial</option><option>Análise Combinatória</option><option>Probabilidade</option><option>Matemática Financeira</option><option>Estatística</option><option>Outro</option></select></div>
+   <div class="field"><label>Tipo de questão</label><select id="qType"><option value="Objetiva">Objetiva</option><option value="Dissertativa">Dissertativa</option></select></div>
+   <div class="field"><label>Dificuldade</label><select id="qLevel"><option>Fácil</option><option>Média</option><option>Difícil</option></select></div>
+   <div class="field"><label>Valor sugerido (pontos)</label><input id="qPoints" type="number" min="0" step="0.1" value="1"></div>
+  </div>
+  <div class="field"><label>Enunciado</label><textarea id="qText" placeholder="Digite o enunciado da questão..."></textarea></div>
+  <div id="alternativesBox">
+   <div class="field"><label>Alternativas (uma por linha)</label><textarea id="qOptions" placeholder="A) ...&#10;B) ...&#10;C) ...&#10;D) ..."></textarea></div>
+   <div class="field"><label>Resposta correta</label><input id="qAnswer" placeholder="Ex.: B"></div>
+  </div>
+  <div class="field"><label>Resolução / comentário para o professor</label><textarea id="qSolution" placeholder="Registre a resolução ou observações..."></textarea></div>
+  <label class="checkline"><input type="checkbox" id="qAdapted"> Questão adaptada (linguagem simplificada)</label>
+  <div class="actions"><button class="primary" onclick="saveQuestion()">Salvar questão</button><button onclick="clearQuestionForm()">Limpar</button></div>
+ </div>
+ <div class="section-title" style="margin-top:22px"><h2>Questões cadastradas</h2><span class="muted" id="bankCount"></span></div>
+ <div class="row"><div class="field"><label>Filtrar por conteúdo</label><select id="filterTopic" onchange="renderBank()"><option value="">Todos os conteúdos</option></select></div><div class="field"><label>Pesquisar</label><input id="searchQ" placeholder="Buscar no enunciado..." oninput="renderBank()"></div></div>
+ <div id="questionList" class="list"></div>
+</section>
+
+<section id="builder" class="panel no-print">
+ <div class="section-title"><h2>Montar prova ou lista</h2></div>
+ <div class="card">
+  <div class="grid2">
+   <div class="field"><label>Tipo de documento</label><select id="docType"><option>Prova</option><option>Lista de exercícios</option><option>Atividade de revisão</option><option>Recuperação</option></select></div>
+   <div class="field"><label>Disciplina</label><input id="docSubject" value="Matemática"></div>
+   <div class="field"><label>Escola</label><input id="docSchool" placeholder="Nome da escola"></div>
+   <div class="field"><label>Professor(a)</label><input id="docTeacher" placeholder="Nome do professor"></div>
+   <div class="field"><label>Turma</label><input id="docClass" placeholder="Ex.: 1º ano – Turma 101"></div>
+   <div class="field"><label>Data</label><input id="docDate" type="date"></div>
+   <div class="field"><label>Valor total (pontos)</label><input id="docValue" type="number" min="0" step="0.5" value="10"></div>
+   <div class="field"><label>Distribuição dos pontos</label><select id="docDistribution"><option value="manual">Manter pontos cadastrados nas questões</option><option value="equal">Distribuir igualmente entre as questões</option></select><div class="hint">Na distribuição automática, o valor total será dividido entre as questões selecionadas.</div></div>
+   <div class="field"><label>Título / assunto</label><input id="docTitle" placeholder="Ex.: Função do 1º grau"></div>
+  </div>
+  <div class="grid2">
+   <div class="field"><label>Subitens nas questões dissertativas</label><select id="docSubitems"><option value="none">Não incluir subitens</option><option value="yes">Incluir subitens (sem definir quantidade)</option></select><div class="hint">Na criação com IA, orienta a quantidade de subitens conforme a necessidade de cada questão. Questões já cadastradas mantêm o texto original.</div></div>
+   <div class="field"><label>Orientações ao estudante</label><textarea id="docInstructions">Leia as questões com atenção. Apresente os cálculos quando necessário.</textarea></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Adicionar questões do banco</h3>
+  <div id="builderQuestionList"></div>
+  <div class="hint">Marque as questões que deseja incluir no documento. Você poderá reordená-las na lista selecionada.</div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Questões selecionadas</h3><div id="selectedQuestions"></div>
+  <div class="row" style="margin-top:12px"><div><strong>Total de pontos:</strong> <span id="pointsTotal">0</span></div><div><strong>Questões:</strong> <span id="selectedCount">0</span></div></div>
+  <div class="actions"><button class="primary" onclick="previewDocument()">Visualizar documento</button><button onclick="saveDocument()">Salvar no arquivo</button></div>
+  <div class="notice">As versões A e B usam as mesmas questões, mas em ordens diferentes. Confira se a ordem não compromete questões que dependem umas das outras.</div>
+ </div>
+</section>
+
+<section id="ai" class="panel no-print">
+ <div class="section-title"><h2>Assistente de criação com IA</h2></div>
+ <div class="notice">Este módulo prepara o mesmo comando para usar no ChatGPT ou no Gemini. As duas ferramentas receberão as mesmas regras de elaboração e formatação. Depois, você poderá cadastrar as questões no banco.</div>
+ <div class="card">
+  <div class="grid2">
+   <div class="field"><label>Conteúdo matemático</label><input id="aiTopic" placeholder="Ex.: função do 2º grau"></div>
+   <div class="field"><label>Tipo de Ensino / Ano</label><select id="aiGrade"><option>Ensino Fundamental II – 6º ano</option><option>Ensino Fundamental II – 7º ano</option><option>Ensino Fundamental II – 8º ano</option><option>Ensino Fundamental II – 9º ano</option><option>Ensino Médio – 1º ano</option><option>Ensino Médio – 2º ano</option><option>Ensino Médio – 3º ano</option></select></div>
+   <div class="field"><label>Quantidade de questões</label><input id="aiCount" type="number" min="1" max="30" value="10"></div>
+   <div class="field"><label>Tipo</label><select id="aiType"><option>Variadas (objetivas e dissertativas)</option><option>Somente objetivas</option><option>Somente dissertativas</option></select></div>
+   <div class="field"><label>Dificuldade</label><select id="aiLevel"><option>Variada</option><option>Fácil</option><option>Média</option><option>Difícil</option></select></div>
+   <div class="field"><label>Estilo</label><select id="aiStyle"><option>Contextualizadas, com situações do cotidiano</option><option>Diretas e objetivas</option><option>Estilo avaliação escolar</option></select></div>
+  </div>
+  <label class="checkline"><input id="aiAdapt" type="checkbox"> Adaptar para estudantes com dificuldades de aprendizagem, usando linguagem simples e quatro alternativas (A, B, C e D) nas objetivas</label>
+  <div class="field"><label>Subitens nas questões dissertativas</label><select id="aiSubitems"><option value="none">Não incluir subitens</option><option value="yes">Incluir subitens (sem definir quantidade)</option></select></div>
+  <label class="checkline"><input id="aiKey" type="checkbox" checked> Incluir gabarito comentado separado</label>
+  <div class="notice">O resultado será solicitado em texto simples, pronto para copiar e colar no Word ou Google Docs, sem LaTeX, códigos, HTML ou blocos de programação.</div>
+  <div class="actions"><button class="primary" onclick="makePrompt()">Gerar comando para IA</button><button onclick="copyPrompt()">Copiar prompt</button></div>
+  <div class="field" style="margin-top:12px"><label>Prompt preparado</label><textarea id="aiPrompt" placeholder="Clique em 'Gerar comando para IA'..."></textarea></div>
+  <div class="actions"><button class="primary" onclick="sendPromptToAI('chatgpt')">Enviar para ChatGPT</button><button class="primary" onclick="sendPromptToAI('gemini')">Enviar para Gemini</button></div>
+  <div class="actions"><button onclick="openAIApp('chatgpt')">Abrir aplicativo ChatGPT</button><button onclick="openAIApp('gemini')">Abrir aplicativo Gemini</button></div>
+  <span class="hint">Os dois botões usam o mesmo prompt e as mesmas regras. No Android, o compartilhamento permite escolher o aplicativo. Se não funcionar, o sistema tenta copiar o texto e abrir o aplicativo escolhido; basta colar e tocar em Enviar.</span>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Importar questões geradas pela IA</h3>
+  <p class="muted">Cole abaixo as questões produzidas. Para cadastrar questões individualmente, use o Banco de questões. A importação em lote estruturada será aprimorada em uma próxima versão.</p>
+  <div class="field"><label>Texto das questões</label><textarea id="aiImportText" placeholder="Cole aqui as questões e seus gabaritos..."></textarea></div>
+  <button class="primary" onclick="copyImportToBank()">Copiar texto para área de transferência</button>
+  <p class="hint">Depois, cadastre cada questão no banco. Assim você mantém alternativas e respostas organizadas corretamente.</p>
+ </div>
+</section>
+
+<section id="archive" class="panel no-print">
+ <div class="section-title"><h2>Meus documentos</h2><button onclick="exportBackup()">Fazer backup JSON</button></div>
+ <div class="row"><div class="field"><label>Filtrar por ano letivo</label><select id="archiveYear" onchange="renderArchive()"><option value="">Todos os anos</option></select></div><div class="field"><label>Filtrar por turma</label><select id="archiveClass" onchange="renderArchive()"><option value="">Todas as turmas</option></select></div></div>
+ <div id="archiveList" class="list"></div>
+</section>
+
+<section id="documentPreview" class="print-doc" style="display:none"></section>
+</main>
+<footer class="no-print">Criador de Provas e Exercícios – Matemática · Seus dados permanecem neste dispositivo.</footer>
+<script>
+const KEY='criador_matematica_v1';
+let data=loadData(), selected=[];
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{questions:[],documents:[]}}catch(e){return{questions:[],documents:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));updateStats()}
+function updateStats(){document.getElementById('statQuestions').textContent=data.questions.length;document.getElementById('statDocs').textContent=data.documents.length}
+function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='bank')renderBank();if(id==='builder')renderBuilderChoices();if(id==='archive')renderArchive();window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clearQuestionForm(){['qId','qText','qOptions','qAnswer','qSolution'].forEach(id=>document.getElementById(id).value='');document.getElementById('qTopic').selectedIndex=0;document.getElementById('qType').value='Objetiva';document.getElementById('qLevel').value='Fácil';document.getElementById('qPoints').value=1;document.getElementById('qAdapted').checked=false;document.getElementById('qFormTitle').textContent='Cadastrar questão';toggleAlternatives()}
+function toggleAlternatives(){document.getElementById('alternativesBox').style.display=document.getElementById('qType').value==='Objetiva'?'block':'none'}
+document.getElementById('qType').addEventListener('change',toggleAlternatives);
+function saveQuestion(){let text=document.getElementById('qText').value.trim();if(!text){alert('Digite o enunciado da questão.');return}let id=document.getElementById('qId').value||String(Date.now());let q={id,topic:document.getElementById('qTopic').value,type:document.getElementById('qType').value,level:document.getElementById('qLevel').value,points:Number(document.getElementById('qPoints').value)||0,text,options:document.getElementById('qOptions').value.trim(),answer:document.getElementById('qAnswer').value.trim(),solution:document.getElementById('qSolution').value.trim(),adapted:document.getElementById('qAdapted').checked};let i=data.questions.findIndex(x=>x.id===id);if(i>=0)data.questions[i]=q;else data.questions.unshift(q);persist();clearQuestionForm();renderBank();alert('Questão salva!')}
+function editQuestion(id){let q=data.questions.find(x=>x.id===id);if(!q)return;go('bank');document.getElementById('qId').value=q.id;document.getElementById('qTopic').value=q.topic;document.getElementById('qType').value=q.type;document.getElementById('qLevel').value=q.level;document.getElementById('qPoints').value=q.points;document.getElementById('qText').value=q.text;document.getElementById('qOptions').value=q.options;document.getElementById('qAnswer').value=q.answer;document.getElementById('qSolution').value=q.solution;document.getElementById('qAdapted').checked=q.adapted;document.getElementById('qFormTitle').textContent='Editar questão';toggleAlternatives();window.scrollTo(0,0)}
+function deleteQuestion(id){if(!confirm('Excluir esta questão do banco?'))return;data.questions=data.questions.filter(q=>q.id!==id);selected=selected.filter(x=>x!==id);persist();renderBank();renderBuilderChoices();renderSelected()}
+function renderBank(){let topics=[...new Set(data.questions.map(q=>q.topic))];let f=document.getElementById('filterTopic'),old=f.value;f.innerHTML='<option value="">Todos os conteúdos</option>'+topics.map(t=>`<option>${esc(t)}</option>`).join('');f.value=topics.includes(old)?old:'';let search=document.getElementById('searchQ').value.toLowerCase();let arr=data.questions.filter(q=>(!f.value||q.topic===f.value)&&q.text.toLowerCase().includes(search));document.getElementById('bankCount').textContent=arr.length+' questão(ões)';document.getElementById('questionList').innerHTML=arr.length?arr.map(q=>`<div class="item"><div><span class="tag">${esc(q.topic)}</span><span class="tag">${esc(q.type)}</span><span class="tag">${esc(q.level)}</span>${q.adapted?'<span class="tag">Adaptada</span>':''}<p>${esc(q.text)}</p><small class="muted">${q.points} ponto(s)</small></div><div class="actions"><button class="small" onclick="editQuestion('${q.id}')">Editar</button><button class="small danger" onclick="deleteQuestion('${q.id}')">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhuma questão cadastrada ainda.</div>'}
+function renderBuilderChoices(){let el=document.getElementById('builderQuestionList');el.innerHTML=data.questions.length?data.questions.map(q=>`<label class="checkline"><input type="checkbox" ${selected.includes(q.id)?'checked':''} onchange="toggleSelected('${q.id}',this.checked)"> <span><b>${esc(q.topic)}</b> · ${esc(q.text.slice(0,150))}${q.text.length>150?'…':''} <span class="muted">(${q.points} pt)</span></span></label>`).join(''):'<div class="empty">Cadastre questões no banco para selecioná-las aqui.</div>';renderSelected()}
+function toggleSelected(id,on){if(on&&!selected.includes(id))selected.push(id);if(!on)selected=selected.filter(x=>x!==id);renderSelected()}
+function renderSelected(){let qs=selected.map(id=>data.questions.find(q=>q.id===id)).filter(Boolean);document.getElementById('selectedQuestions').innerHTML=qs.length?qs.map((q,i)=>`<div class="item"><div><b>${i+1}. ${esc(q.text.slice(0,170))}</b><div class="muted">${esc(q.topic)} · ${q.points} ponto(s)</div></div><div class="actions"><button class="small" onclick="moveSelected(${i},-1)">↑</button><button class="small" onclick="moveSelected(${i},1)">↓</button><button class="small danger" onclick="toggleSelected('${q.id}',false)">Remover</button></div></div>`).join(''):'<div class="empty">Nenhuma questão selecionada.</div>';document.getElementById('pointsTotal').textContent=qs.reduce((s,q)=>s+Number(q.points||0),0).toFixed(1);document.getElementById('selectedCount').textContent=qs.length}
+function moveSelected(i,d){let j=i+d;if(j<0||j>=selected.length)return;[selected[i],selected[j]]=[selected[j],selected[i]];renderSelected()}
+function getDoc(){let qs=selected.map(id=>data.questions.find(q=>q.id===id)).filter(Boolean).map(q=>({...q}));let total=Number(document.getElementById('docValue').value)||0;let distribution=document.getElementById('docDistribution').value;if(distribution==='equal'&&qs.length){let cents=Math.round(total*100),base=Math.floor(cents/qs.length),rest=cents-base*qs.length;qs=qs.map((q,i)=>({...q,points:(base+(i<rest?1:0))/100}))}return{id:String(Date.now()),type:document.getElementById('docType').value,subject:document.getElementById('docSubject').value,school:document.getElementById('docSchool').value,teacher:document.getElementById('docTeacher').value,className:document.getElementById('docClass').value,date:document.getElementById('docDate').value,value:total,distribution,title:document.getElementById('docTitle').value,subitems:document.getElementById('docSubitems').value,instructions:document.getElementById('docInstructions').value,questions:qs,created:new Date().toISOString(),schoolYear:(document.getElementById('docDate').value||new Date().toISOString().slice(0,10)).slice(0,4)}}
+function buildPrint(doc,withKey=false,variant='A'){let ordered=[...doc.questions];if(variant==='B'&&ordered.length>1)ordered.reverse();let date=doc.date?new Date(doc.date+'T12:00:00').toLocaleDateString('pt-BR'):'';return `<div class="print-doc"><h1>${esc(doc.school||'ESCOLA')}</h1><h2>${esc(doc.type)} – ${esc(doc.subject)}</h2>${doc.title?`<h3 style="text-align:center">${esc(doc.title)}</h3>`:''}<div class="studentline">Professor(a): ${esc(doc.teacher)} &nbsp;&nbsp; Turma: ${esc(doc.className)} &nbsp;&nbsp; Data: ${esc(date)}<br>Nome: __________________________________________________________ &nbsp; Valor: ${esc(doc.value)} pontos</div><p><b>Orientações:</b> ${esc(doc.instructions)}</p><p style="text-align:right"><b>Versão ${variant}</b></p>${ordered.map((q,i)=>`<div class="printq"><p><b>${i+1}. (${Number(q.points).toLocaleString('pt-BR')} ponto(s))</b> ${esc(q.text)}</p>${q.options?`<p>${esc(q.options)}</p>`:''}${withKey?`<p class="answer"><b>Resposta:</b> ${esc(q.answer||'Resposta pessoal')}<br><b>Resolução:</b> ${esc(q.solution||'Não cadastrada')}</p>`:''}</div>`).join('')}<p style="text-align:center;margin-top:30px">Boa atividade!</p></div>`}
+function previewDocument(){let doc=getDoc();if(!doc.questions.length){alert('Selecione pelo menos uma questão.');return}let w=window.open('','_blank');if(!w){alert('Permita janelas pop-up para visualizar e imprimir.');return}w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(doc.type)}</title><style>body{font:12pt Arial;color:#111;margin:2cm}h1,h2,h3{text-align:center}.studentline{border-bottom:1px solid #333;padding:12px 0;margin-bottom:16px}.printq{margin:18px 0;break-inside:avoid}p{white-space:pre-wrap;line-height:1.5}@page{size:A4;margin:2cm}</style></head><body>${buildPrint(doc,false,'A')}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function saveDocument(){let doc=getDoc();if(!doc.questions.length){alert('Selecione pelo menos uma questão.');return}data.documents.unshift(doc);persist();renderArchive();alert('Documento salvo no arquivo deste dispositivo.')}
+function renderArchive(){let el=document.getElementById('archiveList'),f=document.getElementById('archiveYear'),fc=document.getElementById('archiveClass'),years=[...new Set(data.documents.map(d=>d.schoolYear||String(new Date(d.created).getFullYear())))].sort().reverse(),old=f.value,oldClass=fc.value;f.innerHTML='<option value="">Todos os anos</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join('');f.value=years.includes(old)?old:'';let classes=[...new Set(data.documents.map(d=>d.className).filter(Boolean))].sort();fc.innerHTML='<option value="">Todas as turmas</option>'+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');fc.value=classes.includes(oldClass)?oldClass:'';let docs=data.documents.filter(d=>(!f.value||(d.schoolYear||String(new Date(d.created).getFullYear()))===f.value)&&(!fc.value||d.className===fc.value));el.innerHTML=docs.length?docs.map(d=>`<div class="item"><div><b>${esc(d.type)} – ${esc(d.title||d.subject)}</b><p>${esc(d.className)} · ${d.questions.length} questão(ões) · Ano letivo: ${esc(d.schoolYear||String(new Date(d.created).getFullYear()))}</p></div><div class="actions"><button class="small" onclick="printSaved('${d.id}',false,'A')">Versão A</button><button class="small" onclick="printSaved('${d.id}',false,'B')">Versão B</button><button class="small" onclick="printSaved('${d.id}',true,'A')">Gabarito A</button><button class="small" onclick="printSaved('${d.id}',true,'B')">Gabarito B</button><button class="small danger" onclick="deleteDoc('${d.id}')">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhum documento encontrado para este ano.</div>'}
+function printSaved(id,key,variant='A'){let d=data.documents.find(x=>x.id===id);if(!d)return;let w=window.open('','_blank');if(!w){alert('Permita janelas pop-up.');return}w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Documento</title><style>body{font:12pt Arial;color:#111;margin:2cm}h1,h2,h3{text-align:center}.studentline{border-bottom:1px solid #333;padding:12px 0;margin-bottom:16px}.printq{margin:18px 0;break-inside:avoid}p{white-space:pre-wrap;line-height:1.5}@page{size:A4;margin:2cm}</style></head><body>${buildPrint(d,key,variant)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function deleteDoc(id){if(!confirm('Excluir este documento?'))return;data.documents=data.documents.filter(d=>d.id!==id);persist();renderArchive()}
+function makePrompt(){
+ let topic=document.getElementById('aiTopic').value.trim();
+ if(!topic){alert('Informe o conteúdo matemático.');return}
+ let count=Math.max(1,Math.min(30,Number(document.getElementById('aiCount').value)||10));
+ let subitems=document.getElementById('aiSubitems').value==='yes'?'Nas questões dissertativas, inclua subitens quando forem pedagogicamente adequados. Defina livremente a quantidade necessária para cada questão, sem limitar a dois subitens e sem impor uma quantidade fixa.':'Nas questões dissertativas, NÃO crie subitens. Cada questão deve ter apenas um enunciado e um comando.';
+ let prompt=`Atue como professor especialista em Matemática. Elabore ${count} questões sobre ${topic}, para ${document.getElementById('aiGrade').value}. Tipo: ${document.getElementById('aiType').value}. Dificuldade: ${document.getElementById('aiLevel').value}. Estilo: ${document.getElementById('aiStyle').value}. Use linguagem clara, enunciados corretos e adequados à etapa escolar. ${document.getElementById('aiAdapt').checked?'Adapte para estudantes com dificuldades de aprendizagem: use frases curtas, comandos diretos, números adequados ao nível escolar e quatro alternativas nas questões objetivas, identificadas como A), B), C) e D).':''} ${subitems} ${document.getElementById('aiKey').checked?'Ao final, apresente o GABARITO em seção separada e a resolução comentada de cada questão.':''}
+
+FORMATO OBRIGATÓRIO DA RESPOSTA:
+1. Entregue TODO o material em TEXTO SIMPLES, pronto para copiar e colar diretamente no Word ou Google Docs.
+2. NÃO use LaTeX, comandos matemáticos, códigos, HTML, Markdown, tabelas, blocos de programação ou formatação especial.
+3. Escreva as expressões matemáticas de forma comum e legível, usando caracteres normais e símbolos matemáticos quando necessário: x², x³, √, π, ≤, ≥, ≠, ×, ÷ e frações escritas como 1/2.
+4. Não escreva fórmulas entre cifrões, barras invertidas ou comandos como \\( \\), \\frac, \\sqrt ou \\begin.
+5. Organize com título, identificação do estudante, instruções, questões numeradas e alternativas identificadas por A), B), C) e D), quando forem objetivas.
+6. Deixe espaço adequado para respostas nas questões dissertativas.
+7. Coloque o gabarito e as resoluções somente depois de todas as questões, em seção separada para o professor.
+8. Não inclua explicações sobre como você elaborou o material. Entregue somente a prova ou lista e, ao final, o gabarito solicitado.
+9. Não repita questões. Revise os cálculos e confira se existe apenas uma resposta correta nas questões objetivas.`;
+ document.getElementById('aiPrompt').value=prompt;
+}
+async function legacyCopy(text){
+ // Fallback para arquivos HTML abertos localmente, onde a Clipboard API pode ser bloqueada.
+ const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';area.style.left='-9999px';document.body.appendChild(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);
+ let ok=false;try{ok=document.execCommand('copy');}catch(e){}area.remove();return ok;
+}
+async function copyPrompt(){
+ let s=document.getElementById('aiPrompt').value;if(!s){makePrompt();s=document.getElementById('aiPrompt').value}if(!s)return;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);alert('Prompt copiado!');return;}}catch(e){}
+ if(await legacyCopy(s)){alert('Prompt copiado!');return;}
+ document.getElementById('aiPrompt').focus();document.getElementById('aiPrompt').select();alert('O navegador bloqueou a cópia automática. Use o botão “Enviar prompt ao ChatGPT”, que tenta compartilhar o texto diretamente.');
+}
+async function sendPromptToAI(provider){
+ let s=document.getElementById('aiPrompt').value;if(!s){makePrompt();s=document.getElementById('aiPrompt').value}if(!s)return;
+ const label=provider==='gemini'?'Gemini':'ChatGPT';
+ // O compartilhamento nativo permite encaminhar o prompt ao aplicativo escolhido.
+ if(navigator.share){try{await navigator.share({title:'Criar prova ou lista de Matemática',text:s});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ // Fallback: copiar o prompt e abrir o aplicativo selecionado.
+ let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);copied=true;}}catch(e){}
+ if(!copied)copied=await legacyCopy(s);
+ if(copied){openAIApp(provider);alert('O prompt foi copiado. No '+label+', toque na caixa de mensagem, escolha Colar e depois Enviar.');return;}
+ document.getElementById('aiPrompt').focus();document.getElementById('aiPrompt').select();alert('O navegador bloqueou o compartilhamento e a cópia. Tente abrir o arquivo no Chrome atualizado.');
+}
+function openAIApp(provider){
+ const isAndroid=/Android/i.test(navigator.userAgent);
+ if(!isAndroid){window.open(provider==='gemini'?'https://gemini.google.com/app':'https://chatgpt.com/','_blank');return;}
+ if(provider==='gemini'){
+  window.location.href='intent://gemini.google.com/app#Intent;scheme=https;package=com.google.android.apps.bard;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com%2Fapp;end';
+ }else{
+  window.location.href='intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end';
+ }
+}
+async function copyImportToBank(){let s=document.getElementById('aiImportText').value;if(!s){alert('Cole primeiro o texto das questões.');return}try{await navigator.clipboard.writeText(s);alert('Texto copiado. Vá ao Banco de questões e cadastre as questões individualmente.')}catch(e){document.getElementById('aiImportText').select();alert('Selecione e copie o texto manualmente.')}}
+function exportBackup(){let blob=new Blob([JSON.stringify({...data,backupDate:new Date().toISOString(),app:'Criador de Provas e Exercícios – Matemática'},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_criador_provas_matematica.json';a.click();URL.revokeObjectURL(a.href)}
+function importBackup(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!Array.isArray(obj.questions)||!Array.isArray(obj.documents))throw Error();if(!confirm('A restauração substituirá os dados atuais deste aplicativo. Deseja continuar?'))return;data={questions:obj.questions,documents:obj.documents};persist();renderBank();renderArchive();alert('Backup restaurado com sucesso!')}catch(e){alert('Arquivo JSON inválido ou incompatível.')}ev.target.value=''};r.readAsText(file)}
+updateStats();renderBank();renderArchive();toggleAlternatives();
+</script>
+</body></html>
